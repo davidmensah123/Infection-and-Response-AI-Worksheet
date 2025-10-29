@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B3 ( Infection and Response ) Interactive End of Unit Assessment</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        textarea {
+            transition: all 0.2s;
+            border-radius: 0.5rem;
+        }
+        textarea:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5); /* Focus ring */
+        }
+        .grade-box {
+            background: linear-gradient(145deg, #f0f0f0, #e0e0e0);
+            box-shadow: 5px 5px 10px #c5c5c5, -5px -5px 10px #ffffff;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <!-- Global Variables for Canvas Environment (Required but not used for this non-database app) -->
+    <script>
+        const __app_id = 'b3-assessment';
+        const __firebase_config = '{}';
+        const __initial_auth_token = '';
+    </script>
+
+    <div id="app" class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl p-6 md:p-10">
+
+        <!-- Header -->
+        <header class="mb-8 border-b pb-4 flex justify-between items-center flex-wrap">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2 md:mb-0">B3 ( Infection and Response ) Interactive End of Unit Assessment</h1>
+            <div id="timer" class="text-2xl font-extrabold text-blue-600 bg-blue-50 p-3 rounded-lg shadow-inner">
+                30:00
+            </div>
+        </header>
+
+        <!-- Grade Boundaries - HIDDEN -->
+        <div class="mb-8 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-lg hidden">
+            <h2 class="text-lg font-semibold text-yellow-800 mb-2">Grade Boundaries (Total: 24 Marks)</h2>
+            <p class="text-sm text-yellow-700 leading-relaxed">
+                <span class="font-medium">&lt; 10% = U</span>, 10-20% = Grade 1, 20-30% = Grade 2, 30-40% = Grade 3, 40-45% = Grade 4, 45-50% = Grade 5, 50-60% = Grade 6, 60-70% = Grade 7, 70-75% = Grade 8, <span class="font-medium">> 75% = Grade 9</span>
+            </p>
+        </div>
+
+        <!-- Assessment Questions -->
+        <form id="assessmentForm">
+
+            <!-- Question 1 -->
+            <div class="mb-8 p-6 border border-gray-200 rounded-lg bg-gray-50">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3">1. Evaluation of Vaccination (6 marks)</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">During the COVID-19 pandemic, several vaccines were developed to protect people from becoming seriously ill. These vaccines contained a harmless form of genetic material from the virus, which stimulated an immune response in the body. Evaluate how vaccination helps protect individuals and populations from viral infections like COVID-19. In your answer, discuss both the benefits and limitations of vaccination programmes, and use your knowledge of the immune response to support your evaluation.</p>
+                <textarea id="q1_answer" rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="mb-8 p-6 border border-gray-200 rounded-lg bg-gray-50">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3">2. The Thalidomide Tragedy and Drug Testing (6 marks)</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">In the 1950s, a drug called thalidomide was prescribed to pregnant women to treat morning sickness. The drug had not been properly tested for use during pregnancy and caused severe birth defects in thousands of babies. Evaluate how the thalidomide tragedy changed the way new drugs are tested today. In your answer, discuss the ethical implications, the importance of preclinical and clinical trials, and how modern testing procedures help ensure the safety and reliability of medicines before they are approved.</p>
+                <textarea id="q2_answer" rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="mb-8 p-6 border border-gray-200 rounded-lg bg-gray-50">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3">3. Control and Treatment of Malaria (6 marks)</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">Malaria is a serious disease which is spread by female Anopheles mosquitoes. In some countries, health authorities use different methods to control the spread of the disease. Evaluate the effectiveness of different methods used to prevent and treat malaria. In your answer, discuss how each method helps to reduce transmission, the advantages and disadvantages of these methods, and the challenges faced in areas where malaria is common.</p>
+                <textarea id="q3_answer" rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="mb-8 p-6 border border-gray-200 rounded-lg bg-gray-50">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3">4. White Blood Cell Defence (6 marks)</h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">A doctor is studying how patients recover from bacterial and viral infections. She notices that some patients recover quickly, while others take longer, depending on how effectively their white blood cells respond. Evaluate the different ways white blood cells help defend the body against pathogens. In your answer, explain how these responses work together to prevent reinfection, and consider how this knowledge is used in developing medical treatments such as vaccines.</p>
+                <textarea id="q4_answer" rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full py-3 px-4 bg-blue-600 text-white font-bold text-lg rounded-xl hover:bg-blue-700 transition duration-300 shadow-lg disabled:bg-gray-400">
+                Submit Assessment & Get AI Feedback
+            </button>
+            <div id="loading" class="hidden mt-4 text-center text-blue-600 font-semibold">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-600 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Marking in progress... this may take a moment.
+            </div>
+            <div id="error-message" class="hidden mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg" role="alert"></div>
+        </form>
+
+        <!-- Results and Feedback Area (Initially hidden) -->
+        <div id="results-area" class="hidden mt-10">
+            <h2 class="text-3xl font-bold text-gray-800 border-b pb-4 mb-6">Assessment Results</h2>
+
+            <!-- Summary Box -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="grade-box p-6 rounded-xl text-center shadow-md">
+                    <p class="text-sm font-medium text-gray-600">Total Score</p>
+                    <p id="totalScoreDisplay" class="text-4xl font-extrabold text-green-600 mt-1">-- / 24</p>
+                </div>
+                <div class="grade-box p-6 rounded-xl text-center shadow-md">
+                    <p class="text-sm font-medium text-gray-600">Percentage</p>
+                    <p id="percentageDisplay" class="text-4xl font-extrabold text-blue-600 mt-1">--%</p>
+                </div>
+                <div class="grade-box p-6 rounded-xl text-center shadow-md">
+                    <p class="text-sm font-medium text-gray-600">Final Grade</p>
+                    <p id="gradeDisplay" class="text-4xl font-extrabold text-red-600 mt-1">U</p>
+                </div>
+            </div>
+
+            <!-- AI Overall Summary -->
+            <div class="mb-8 p-6 bg-blue-50 border-l-4 border-blue-500 rounded-lg shadow-inner">
+                <h3 class="text-xl font-bold text-blue-800 mb-3">Overall Examiner Feedback</h3>
+                <p id="overallSummary" class="text-blue-700 leading-relaxed italic"></p>
+            </div>
+
+            <!-- Detailed Question Feedback -->
+            <h3 class="text-2xl font-bold text-gray-800 border-b pb-3 mb-5">Detailed Feedback</h3>
+            <div id="detailedFeedback">
+                <!-- Feedback components will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Polyfill for crypto.randomUUID (as per instruction for auth/userId)
+        if (typeof crypto.randomUUID !== 'function') {
+            crypto.randomUUID = function() {
+                return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                    var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+                    return v.toString(16);
+                });
+            };
+        }
+
+        const MAX_MARKS = 24;
+        const TIMER_DURATION_SECONDS = 30 * 60; // 30 minutes
+        let timeRemaining = TIMER_DURATION_SECONDS;
+        let timerInterval;
+
+        const apiKey = "AIzaSyA3IUz4NFcMNeYmdYEzvD5VGi7b3mfD_XQ"; // Canvas will provide key at runtime
+
+        const gradeBoundaries = [
+            { threshold: 75, grade: 'Grade 9', color: 'text-purple-600' },
+            { threshold: 70, grade: 'Grade 8', color: 'text-purple-600' },
+            { threshold: 60, grade: 'Grade 7', color: 'text-green-600' },
+            { threshold: 50, grade: 'Grade 6', color: 'text-green-600' },
+            { threshold: 45, grade: 'Grade 5', color: 'text-yellow-600' },
+            { threshold: 40, grade: 'Grade 4', color: 'text-yellow-600' },
+            { threshold: 30, grade: 'Grade 3', color: 'text-red-600' },
+            { threshold: 20, grade: 'Grade 2', color: 'text-red-600' },
+            { threshold: 10, grade: 'Grade 1', color: 'text-red-600' },
+            { threshold: 0, grade: 'U', color: 'text-gray-600' }
+        ];
+
+        // --- Utility Functions ---
+
+        /**
+         * Implements exponential backoff for retrying fetch requests.
+         * @param {function} fn The function to execute (returns a Promise).
+         * @param {number} maxRetries The maximum number of retries.
+         * @param {number} delay Initial delay in milliseconds.
+         */
+        async function fetchWithBackoff(fn, maxRetries = 5, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    return await fn();
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        throw error;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay * (2 ** i) + Math.random() * 1000));
+                }
+            }
+        }
+
+        /**
+         * Determines the grade based on percentage.
+         */
+        function calculateGrade(percentage) {
+            for (const boundary of gradeBoundaries) {
+                if (percentage >= boundary.threshold) {
+                    return boundary;
+                }
+            }
+            return gradeBoundaries[gradeBoundaries.length - 1]; // Should be 'U'
+        }
+
+        // --- Timer Logic ---
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    timeRemaining = 0;
+                    updateTimerDisplay();
+                    document.getElementById('submitBtn').disabled = true;
+                    // Auto-submit if time runs out, though we rely on button click normally
+                    // document.getElementById('assessmentForm').dispatchEvent(new Event('submit'));
+                }
+            }, 1000);
+        }
+
+        // --- API Interaction & Marking ---
+
+        function getAssessmentPrompt(answers) {
+            const assessmentDetails = `
+            Question 1 (6 marks - Vaccination): Evaluate how vaccination helps protect individuals and populations from viral infections like COVID-19. Discuss benefits, limitations, and use of immune response knowledge.
+            Question 2 (6 marks - Thalidomide Tragedy): Evaluate how the thalidomide tragedy changed drug testing. Discuss ethical implications, preclinical/clinical trials, and modern safety procedures.
+            Question 3 (6 marks - Malaria Control): Evaluate the effectiveness of different methods to prevent and treat malaria. Discuss transmission reduction, advantages/disadvantages, and challenges.
+            Question 4 (6 marks - White Blood Cells): Evaluate the different ways white blood cells defend the body. Explain how responses work together to prevent reinfection and how this knowledge is used in treatments like vaccines.
+            `;
+
+            const userAnswers = `
+            --- STUDENT ANSWERS ---
+            Q1 Answer: ${answers.q1_answer}
+            Q2 Answer: ${answers.q2_answer}
+            Q3 Answer: ${answers.q3_answer}
+            Q4 Answer: ${answers.q4_answer}
+            `;
+
+            return `${assessmentDetails}\n${userAnswers}`;
+        }
+
+        async function submitAssessment(event) {
+            event.preventDefault();
+            clearInterval(timerInterval); // Stop timer immediately upon submission
+
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            const errorMessage = document.getElementById('error-message');
+
+            // Collect user answers
+            const answers = {
+                q1_answer: document.getElementById('q1_answer').value,
+                q2_answer: document.getElementById('q2_answer').value,
+                q3_answer: document.getElementById('q3_answer').value,
+                q4_answer: document.getElementById('q4_answer').value,
+            };
+
+            // Basic validation
+            if (Object.values(answers).some(a => a.trim() === '')) {
+                // Use a non-blocking message box instead of alert
+                errorMessage.textContent = 'Please attempt all questions before submitting.';
+                errorMessage.classList.remove('hidden');
+                startTimer(); // Restart timer
+                return;
+            } else {
+                errorMessage.classList.add('hidden');
+            }
+
+            submitBtn.disabled = true;
+            loading.classList.remove('hidden');
+            document.getElementById('results-area').classList.add('hidden'); // Hide previous results
+
+            try {
+                const userQuery = getAssessmentPrompt(answers);
+                const systemPrompt = "You are a highly experienced science examiner specializing in Biology B3 (Infection and Response). Your task is to evaluate four 6-mark essay answers provided by a student. Strictly adhere to the following steps: 1. Assign a specific mark (0 to 6) for each question (Q1, Q2, Q3, Q4). 2. Provide detailed, constructive feedback justifying the assigned mark for each question. 3. Provide an overall summary comment at the very end. 4. Format the marks and individual feedback as a single JSON object. The text for the overall summary MUST be placed after the closing JSON bracket and must start with the tag <OVERALL_SUMMARY>. DO NOT include any other text or markdown outside of the JSON block, except for the overall summary tag and text.";
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                "Q1": {
+                                    "type": "OBJECT",
+                                    "properties": {
+                                        "mark": { "type": "INTEGER" },
+                                        "feedback": { "type": "STRING" }
+                                    },
+                                    "required": ["mark", "feedback"]
+                                },
+                                "Q2": {
+                                    "type": "OBJECT",
+                                    "properties": {
+                                        "mark": { "type": "INTEGER" },
+                                        "feedback": { "type": "STRING" }
+                                    },
+                                    "required": ["mark", "feedback"]
+                                },
+                                "Q3": {
+                                    "type": "OBJECT",
+                                    "properties": {
+                                        "mark": { "type": "INTEGER" },
+                                        "feedback": { "type": "STRING" }
+                                    },
+                                    "required": ["mark", "feedback"]
+                                },
+                                "Q4": {
+                                    "type": "OBJECT",
+                                    "properties": {
+                                        "mark": { "type": "INTEGER" },
+                                        "feedback": { "type": "STRING" }
+                                    },
+                                    "required": ["mark", "feedback"]
+                                }
+                            }
+                        }
+                    }
+                };
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+                const apiCall = async () => {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                };
+
+                const result = await fetchWithBackoff(apiCall);
+
+                const fullText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!fullText) {
+                    throw new Error("No content received from API.");
+                }
+
+                // Split JSON and the overall summary text
+                const summaryTag = "<OVERALL_SUMMARY>";
+                const parts = fullText.split(summaryTag);
+                const jsonString = parts[0].trim();
+                const overallSummaryText = parts[1] ? parts[1].trim() : "No overall summary provided by examiner.";
+
+                let parsedJson;
+                try {
+                    parsedJson = JSON.parse(jsonString);
+                } catch (e) {
+                    console.error("Failed to parse JSON:", jsonString);
+                    throw new Error("AI response format error. Could not parse marks and feedback.");
+                }
+
+                displayResults(parsedJson, overallSummaryText);
+
+            } catch (error) {
+                console.error("Assessment submission failed:", error);
+                errorMessage.textContent = `Error processing assessment: ${error.message}. Please try again.`;
+                errorMessage.classList.remove('hidden');
+                startTimer(); // Restart timer if submission failed
+            } finally {
+                submitBtn.disabled = false;
+                loading.classList.add('hidden');
+            }
+        }
+
+        function displayResults(marksAndFeedback, overallSummaryText) {
+            let totalScore = 0;
+            let detailedFeedbackHTML = '';
+            const questionTitles = {
+                'Q1': '1. Evaluation of Vaccination',
+                'Q2': '2. The Thalidomide Tragedy and Drug Testing',
+                'Q3': '3. Control and Treatment of Malaria',
+                'Q4': '4. White Blood Cell Defence',
+            };
+
+            for (const [key, data] of Object.entries(marksAndFeedback)) {
+                const mark = Math.min(6, Math.max(0, parseInt(data.mark) || 0)); // Ensure mark is 0-6
+                totalScore += mark;
+
+                detailedFeedbackHTML += `
+                    <div class="mb-6 p-5 border border-blue-200 rounded-xl bg-blue-50 shadow-sm">
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 class="text-lg font-bold text-blue-800">${questionTitles[key]}</h4>
+                            <span class="text-xl font-extrabold p-2 rounded-lg bg-blue-200 text-blue-900">${mark} / 6</span>
+                        </div>
+                        <p class="text-gray-700 whitespace-pre-wrap">${data.feedback}</p>
+                    </div>
+                `;
+            }
+
+            const percentage = (totalScore / MAX_MARKS) * 100;
+            const gradeData = calculateGrade(percentage);
+
+            // Update summary display
+            document.getElementById('totalScoreDisplay').textContent = `${totalScore} / ${MAX_MARKS}`;
+            document.getElementById('percentageDisplay').textContent = `${percentage.toFixed(1)}%`;
+            document.getElementById('gradeDisplay').textContent = gradeData.grade;
+            document.getElementById('gradeDisplay').className = `text-4xl font-extrabold mt-1 ${gradeData.color}`;
+
+            // Update overall summary and detailed feedback
+            document.getElementById('overallSummary').textContent = overallSummaryText;
+            document.getElementById('detailedFeedback').innerHTML = detailedFeedbackHTML;
+
+            document.getElementById('results-area').classList.remove('hidden');
+            document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        // --- Event Listeners and Initialisation ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('assessmentForm').addEventListener('submit', submitAssessment);
+            startTimer();
+        });
+    </script>
+
+</body>
+</html>
